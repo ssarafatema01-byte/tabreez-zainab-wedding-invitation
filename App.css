@@ -1,0 +1,1985 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  overflow: hidden;
+}
+
+.invitation-container {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  isolation: isolate;
+  background: #F8F3E9;
+}
+
+/* =================================
+   ENVELOPE BASE
+================================= */
+
+.envelope {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
+
+  background:
+    radial-gradient(
+      ellipse at center,
+      #fffdf7 0%,
+      #F8F3E9 70%,
+      #eee8dc 100%
+    );
+}
+
+/* Paper texture */
+
+.envelope::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+
+  background:
+    repeating-linear-gradient(
+      0deg,
+      rgba(137,153,174,0.025) 0px,
+      transparent 1px,
+      transparent 4px
+    );
+}
+
+/* =================================
+   FLAPS
+================================= */
+
+.flap {
+  position: absolute;
+  inset: 0;
+
+  background:
+    linear-gradient(
+      135deg,
+      #fffdf8,
+      #F8F3E9 65%,
+      #eee8dc
+    );
+
+  border: 1px solid rgba(201,185,159,0.55);
+}
+
+/* Subtle embossed floral-style pattern */
+
+.flap::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+
+  background:
+    radial-gradient(
+      ellipse at 20% 25%,
+      rgba(255,255,255,0.75),
+      transparent 24%
+    ),
+    radial-gradient(
+      ellipse at 80% 75%,
+      rgba(215,185,121,0.08),
+      transparent 25%
+    ),
+    repeating-radial-gradient(
+      ellipse at 50% 50%,
+      rgba(255,255,255,0.13) 0px,
+      transparent 2px,
+      transparent 9px
+    );
+
+  opacity: 0.65;
+}
+
+/* TOP TRIANGLE */
+
+.flap-top {
+  z-index: 4;
+
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    50% 50%
+  );
+
+  background:
+    linear-gradient(
+      145deg,
+      #fffdf8,
+      #F3EDE2
+    );
+
+  filter: drop-shadow(
+    0 5px 5px rgba(75,65,50,0.18)
+  );
+
+  transform-origin: 50% 0%;
+}
+
+/* LEFT TRIANGLE */
+
+.flap-left {
+  z-index: 3;
+
+  clip-path: polygon(
+    0 0,
+    50% 50%,
+    0 100%
+  );
+
+  background:
+    linear-gradient(
+      90deg,
+      #F0E9DD,
+      #fffdf7,
+      #F8F3E9
+    );
+
+  transform-origin: 0% 50%;
+}
+
+/* RIGHT TRIANGLE */
+
+.flap-right {
+  z-index: 3;
+
+  clip-path: polygon(
+    100% 0,
+    50% 50%,
+    100% 100%
+  );
+
+  background:
+    linear-gradient(
+      270deg,
+      #F0E9DD,
+      #fffdf7,
+      #F8F3E9
+    );
+
+  transform-origin: 100% 50%;
+}
+
+/* BOTTOM TRIANGLE */
+
+.flap-bottom {
+  z-index: 4;
+
+  clip-path: polygon(
+    0 100%,
+    100% 100%,
+    50% 50%
+  );
+
+  background:
+    linear-gradient(
+      0deg,
+      #F0E9DD,
+      #fffdf7
+    );
+
+  filter: drop-shadow(
+    0 -4px 5px rgba(75,65,50,0.12)
+  );
+
+  transform-origin: 50% 100%;
+}
+
+/* =================================
+   FOLD SHADOWS
+================================= */
+
+.envelope::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+
+  background:
+    linear-gradient(
+      135deg,
+      transparent 49.7%,
+      rgba(95,83,66,0.25) 49.9%,
+      rgba(255,255,255,0.6) 50.1%,
+      transparent 50.3%
+    ),
+    linear-gradient(
+      225deg,
+      transparent 49.7%,
+      rgba(95,83,66,0.25) 49.9%,
+      rgba(255,255,255,0.6) 50.1%,
+      transparent 50.3%
+    );
+}
+
+/* =================================
+   WAX SEAL
+================================= */
+
+.seal-button {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+
+  width: clamp(170px, 24vw, 290px);
+
+  padding: 0;
+  border: none;
+  background: transparent;
+
+  z-index: 10;
+  cursor: pointer;
+}
+
+.wax-seal {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: contain;
+
+  filter: drop-shadow(
+    0 12px 18px rgba(16,29,66,0.22)
+  );
+
+  transition: transform 0.35s ease;
+}
+
+.seal-button:hover .wax-seal {
+  transform: scale(1.04);
+}
+
+/* =================================
+   OPENING ANIMATION
+================================= */
+
+.envelope-opening .flap-top {
+  animation: openTop 1.5s cubic-bezier(.65,0,.35,1)
+    0.4s forwards;
+}
+
+.envelope-opening .flap-bottom {
+  animation: openBottom 1.5s cubic-bezier(.65,0,.35,1)
+    0.4s forwards;
+}
+
+.envelope-opening .flap-left {
+  animation: openLeft 1.5s cubic-bezier(.65,0,.35,1)
+    0.4s forwards;
+}
+
+.envelope-opening .flap-right {
+  animation: openRight 1.5s cubic-bezier(.65,0,.35,1)
+    0.4s forwards;
+}
+
+@keyframes openTop {
+  to {
+    transform: translateY(-105%);
+    opacity: 0;
+  }
+}
+
+@keyframes openBottom {
+  to {
+    transform: translateY(105%);
+    opacity: 0;
+  }
+}
+
+@keyframes openLeft {
+  to {
+    transform: translateX(-105%);
+    opacity: 0;
+  }
+}
+
+@keyframes openRight {
+  to {
+    transform: translateX(105%);
+    opacity: 0;
+  }
+}
+
+/* Seal disappearance */
+
+.envelope-opening ~ .seal-button {
+  animation: removeSeal 0.4s ease forwards;
+}
+
+@keyframes removeSeal {
+  to {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.3);
+  }
+}
+
+/* =================================
+   WELCOME PAGE
+================================= */
+
+.welcome-page {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #F8F3E9;
+  padding: 25px;
+
+  opacity: 0;
+  visibility: hidden;
+}
+
+.welcome-page.show-welcome {
+  visibility: visible;
+  animation: revealWelcome 1.2s ease forwards;
+}
+
+.welcome-content {
+  text-align: center;
+  color: #8999AE;
+  max-width: 700px;
+}
+
+.bismillah {
+  font-size: clamp(25px, 4vw, 40px);
+  margin-bottom: 25px;
+}
+
+.gold-line {
+  width: 100px;
+  height: 1px;
+  background: #D7B979;
+  margin: 20px auto;
+}
+
+.invitation-label {
+  font-size: 12px;
+  letter-spacing: 5px;
+  margin: 25px 0;
+}
+
+.welcome-content h1 {
+  font-family: Georgia, serif;
+  font-size: clamp(40px, 7vw, 70px);
+  font-weight: 400;
+  margin-bottom: 20px;
+}
+
+.welcome-content p:last-child {
+  font-family: Georgia, serif;
+  font-size: 16px;
+}
+
+@keyframes revealWelcome {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* =================================
+   RESPONSIVE
+================================= */
+
+@media (max-width: 600px) {
+  .seal-button {
+    width: min(48vw, 230px);
+  }
+
+  .welcome-content h1 {
+    font-size: 40px;
+  }
+}
+
+/* ==========================================
+   PREMIUM EMBOSSED ENVELOPE REFINEMENT
+========================================== */
+
+.envelope {
+  background:
+    radial-gradient(
+      ellipse at center,
+      #fffdf8 0%,
+      #F8F3E9 72%,
+      #eee8dc 100%
+    );
+}
+
+/* Remove harsh X-shaped fold lines */
+
+.envelope::after {
+  background: none;
+}
+
+/* ==========================================
+   FLORAL VINE ORNAMENTS
+========================================== */
+
+.floral-ornament {
+  position: absolute;
+  z-index: 7;
+  pointer-events: none;
+
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 100% 100%;
+
+  opacity: 0.62;
+
+  filter:
+    drop-shadow(1px 1px 0 rgba(255,255,255,0.9))
+    drop-shadow(-1px -1px 0 rgba(215,185,121,0.12));
+}
+
+/* Main floral branch SVG */
+
+.floral-ornament {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 600'%3E%3Cg fill='none' stroke='%23D7B979' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M80 590 C35 510 125 450 70 365 C25 290 125 230 75 155 C55 115 75 65 80 10'/%3E%3Cpath d='M80 500 C45 465 25 450 12 425 M85 450 C115 420 135 405 148 380 M70 355 C40 335 20 310 10 280 M80 260 C115 235 130 210 145 185 M75 155 C40 130 30 105 18 80'/%3E%3C/g%3E%3Cg fill='%23F8F3E9' stroke='%23D7B979' stroke-width='1.5'%3E%3Cpath d='M45 455 Q8 445 12 425 Q43 425 45 455 M35 440 Q12 410 25 398 Q48 414 35 440 M112 425 Q145 410 148 380 Q118 392 112 425 M126 402 Q158 375 145 360 Q120 378 126 402 M42 320 Q10 315 10 280 Q38 289 42 320 M28 300 Q5 275 22 260 Q44 280 28 300 M110 245 Q145 230 145 185 Q116 203 110 245 M128 213 Q155 188 139 170 Q116 192 128 213 M48 120 Q18 110 18 80 Q46 89 48 120 M32 99 Q12 70 30 55 Q48 77 32 99'/%3E%3C/g%3E%3Cg fill='%23D7B979' opacity='.65'%3E%3Ccircle cx='80' cy='110' r='5'/%3E%3Ccircle cx='65' cy='290' r='5'/%3E%3Ccircle cx='88' cy='465' r='5'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* Main left and right floral columns */
+
+.ornament-left {
+  left: 2%;
+  top: 5%;
+  width: 25%;
+  height: 90%;
+}
+
+.ornament-right {
+  right: 2%;
+  top: 5%;
+  width: 25%;
+  height: 90%;
+  transform: scaleX(-1);
+}
+
+/* Smaller upper corner ornaments */
+
+.ornament-top-left,
+.ornament-top-right {
+  width: 18%;
+  height: 22%;
+  top: 3%;
+  opacity: 0.45;
+}
+
+.ornament-top-left {
+  left: 15%;
+}
+
+.ornament-top-right {
+  right: 15%;
+  transform: scaleX(-1);
+}
+
+/* ==========================================
+   NATURAL ENVELOPE FOLD EDGES
+========================================== */
+
+.flap-top {
+  filter: drop-shadow(
+    0 5px 5px rgba(90,75,55,0.14)
+  );
+}
+
+.flap-left,
+.flap-right {
+  filter: drop-shadow(
+    2px 0 4px rgba(90,75,55,0.08)
+  );
+}
+
+.flap-bottom {
+  filter: drop-shadow(
+    0 -4px 5px rgba(90,75,55,0.10)
+  );
+}
+
+/* Subtle paper edge */
+
+.flap {
+  border-color: rgba(201,185,159,0.28);
+}
+
+/* ==========================================
+   WAX SEAL
+========================================== */
+
+.seal-button {
+  z-index: 10;
+}
+
+.wax-seal {
+  filter:
+    drop-shadow(0 8px 12px rgba(16,29,66,0.18))
+    drop-shadow(0 2px 3px rgba(215,185,121,0.12));
+}
+
+/* ==========================================
+   MOBILE ADJUSTMENTS
+========================================== */
+
+@media (max-width: 600px) {
+  .ornament-left,
+  .ornament-right {
+    width: 26%;
+    opacity: 0.55;
+  }
+
+  .ornament-top-left,
+  .ornament-top-right {
+    width: 20%;
+  }
+
+  .seal-button {
+    width: min(48vw, 230px);
+  }
+}
+
+/* =====================================
+   PREMIUM MUGHAL FLORAL EMBOSSING
+===================================== */
+
+.floral-ornament {
+  z-index: 7;
+  opacity: 0.85;
+  background-size: 100% 100%;
+
+  filter:
+    drop-shadow(1px 1px 1px rgba(255,255,255,0.95))
+    drop-shadow(-1px -1px 1px rgba(201,185,159,0.35));
+}
+
+/* Detailed floral SVG */
+
+.floral-ornament {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 700'%3E%3Cg fill='none' stroke='%23D7B979' stroke-width='1.8' stroke-linecap='round'%3E%3Cpath d='M100 690 C30 590 170 520 90 420 S160 250 100 10'/%3E%3Cpath d='M95 580 Q30 550 18 500 M110 520 Q170 480 180 430 M85 420 Q25 390 15 340 M110 310 Q175 275 180 220 M90 190 Q30 160 20 110'/%3E%3C/g%3E%3Cg fill='%23F8F3E9' stroke='%23D7B979' stroke-width='1.5'%3E%3Cpath d='M45 555 C5 550 5 515 18 500 C45 505 58 530 45 555Z M32 535 Q18 515 18 500 M140 480 C175 475 190 450 180 430 C150 440 132 458 140 480Z M155 460 L180 430 M40 390 C5 380 0 355 15 340 C40 350 53 370 40 390Z M27 365 L15 340 M145 270 C180 260 195 240 180 220 C150 230 135 248 145 270Z M162 247 L180 220 M45 155 C5 150 5 125 20 110 C45 120 55 140 45 155Z M30 132 L20 110'/%3E%3C/g%3E%3Cg fill='%23F8F3E9' stroke='%23D7B979' stroke-width='1.4'%3E%3Cg transform='translate(100 95)'%3E%3Cellipse cy='-17' rx='10' ry='17'/%3E%3Cellipse cy='17' rx='10' ry='17'/%3E%3Cellipse cx='-17' rx='17' ry='10'/%3E%3Cellipse cx='17' rx='17' ry='10'/%3E%3Cellipse cx='-12' cy='-12' rx='9' ry='13' transform='rotate(-45 -12 -12)'/%3E%3Cellipse cx='12' cy='-12' rx='9' ry='13' transform='rotate(45 12 -12)'/%3E%3Ccircle r='5' fill='%23D7B979'/%3E%3C/g%3E%3Cg transform='translate(100 350)'%3E%3Cellipse cy='-18' rx='12' ry='19'/%3E%3Cellipse cy='18' rx='12' ry='19'/%3E%3Cellipse cx='-18' rx='19' ry='12'/%3E%3Cellipse cx='18' rx='19' ry='12'/%3E%3Cellipse cx='-13' cy='-13' rx='10' ry='14' transform='rotate(-45 -13 -13)'/%3E%3Cellipse cx='13' cy='-13' rx='10' ry='14' transform='rotate(45 13 -13)'/%3E%3Ccircle r='6' fill='%23D7B979'/%3E%3C/g%3E%3Cg transform='translate(100 610)'%3E%3Cellipse cy='-16' rx='10' ry='16'/%3E%3Cellipse cy='16' rx='10' ry='16'/%3E%3Cellipse cx='-16' rx='16' ry='10'/%3E%3Cellipse cx='16' rx='16' ry='10'/%3E%3Ccircle r='5' fill='%23D7B979'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* Side floral arrangements */
+
+.ornament-left {
+  left: 1%;
+  top: 5%;
+  width: 27%;
+  height: 90%;
+}
+
+.ornament-right {
+  right: 1%;
+  top: 5%;
+  width: 27%;
+  height: 90%;
+  transform: scaleX(-1);
+}
+
+/* Upper floral corners */
+
+.ornament-top-left {
+  left: 12%;
+  top: 3%;
+  width: 22%;
+  height: 25%;
+  transform: rotate(-8deg);
+}
+
+.ornament-top-right {
+  right: 12%;
+  top: 3%;
+  width: 22%;
+  height: 25%;
+  transform: scaleX(-1) rotate(-8deg);
+}
+
+/* Soft embossed paper finish */
+
+.flap::after {
+  opacity: 0.8;
+  filter:
+    drop-shadow(1px 1px 1px rgba(255,255,255,0.8))
+    drop-shadow(-1px -1px 1px rgba(201,185,159,0.12));
+}
+
+/* Keep seal unchanged */
+
+.seal-button {
+  z-index: 10;
+}
+/* Desktop */
+.ornament-left,
+.ornament-right {
+  width: clamp(110px, 27vw, 340px);
+  height: 90%;
+}
+
+/* Tablet */
+@media (max-width: 1024px) {
+  .ornament-left,
+  .ornament-right {
+    width: 27%;
+  }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .ornament-left,
+  .ornament-right {
+    width: 28%;
+    height: 72%;
+    top: 12%;
+  }
+
+  .ornament-top-left,
+  .ornament-top-right {
+    width: 20%;
+    height: 20%;
+  }
+}
+
+/* RESPONSIVE FLORAL PNG ORNAMENTS */
+
+.floral-image {
+  position: absolute;
+  z-index: 7;
+
+  height: 78%;
+  width: clamp(110px, 25vw, 340px);
+
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+  
+}
+
+.floral-left {
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  object-position: left center;
+}
+
+.floral-right {
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  object-position: right center;
+}
+
+/* TABLET */
+
+@media (min-width: 601px) and (max-width: 1024px) {
+  .floral-image {
+    width: 27vw;
+    height: 72%;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+  .floral-image {
+    width: 29vw;
+    height: 65%;
+  }
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 380px) {
+  .floral-image {
+    width: 27vw;
+    height: 58%;
+  }
+}
+
+
+/* ==========================================
+   PREMIUM HANDMADE COTTON PAPER TEXTURE
+========================================== */
+
+.envelope {
+  background-color: #F8F3E9 !important;
+  background-image:
+    radial-gradient(ellipse at 20% 30%,
+      rgba(215,185,121,0.12), transparent 40%),
+    radial-gradient(ellipse at 80% 70%,
+      rgba(201,185,159,0.14), transparent 45%),
+    linear-gradient(
+      115deg,
+      #F8F3E9,
+      #F4EDE0 35%,
+      #FBF7EF 65%,
+      #F5EDDF
+    ) !important;
+}
+
+/* Paper grain on all envelope flaps */
+
+
+
+/* Keep original ornaments and seal */
+
+.floral-image {
+  z-index: 7;
+}
+
+.seal-button {
+  z-index: 10;
+}
+
+/* ======================================
+   RESTORE ORIGINAL FOUR TRIANGLE FLAPS
+====================================== */
+
+.flap-top {
+  clip-path: polygon(0 0, 100% 0, 50% 50%);
+}
+
+.flap-left {
+  clip-path: polygon(0 0, 50% 50%, 0 100%);
+}
+
+.flap-right {
+  clip-path: polygon(100% 0, 50% 50%, 100% 100%);
+}
+
+.flap-bottom {
+  clip-path: polygon(0 100%, 100% 100%, 50% 50%);
+}
+
+/* ======================================
+   TEXTURE OVERLAY - WITHOUT CHANGING FLAPS
+====================================== */
+
+.envelope::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+
+  background-size: 180px 180px;
+  opacity: 0.075;
+  mix-blend-mode: multiply;
+}
+
+/* Keep decorative elements above texture */
+
+.floral-image {
+  z-index: 7;
+}
+
+.seal-button {
+  z-index: 10;
+}
+
+/* =====================================
+   SHARP & CRISP FLORAL ORNAMENTS
+===================================== */
+
+.floral-image {
+  opacity: 1 !important;
+
+  /* Preserve original image details */
+  image-rendering: auto;
+  object-fit: contain;
+  object-position: center;
+
+  /* Remove unwanted softness */
+  filter:
+    contrast(1.12)
+    saturate(1.10)
+    brightness(1.02)
+    drop-shadow(0px 2px 2px rgba(80,65,40,0.12));
+
+  /* Smooth rendering */
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform-style: preserve-3d;
+}
+
+/* Left ornament */
+
+.floral-left {
+  left: 0;
+}
+
+/* Right ornament */
+
+.floral-right {
+  right: 0;
+}
+
+/* Mobile clarity */
+
+@media (max-width: 600px) {
+  .floral-image {
+    max-width: 29vw;
+    opacity: 1 !important;
+    filter:
+      contrast(1.12)
+      saturate(1.10)
+      brightness(1.02);
+  }
+}
+
+/* =====================================
+   FLORAL ORNAMENTS - FADE ONLY
+===================================== */
+
+.envelope-opening .floral-image {
+  animation: floralDisappear 0.7s ease forwards !important;
+  pointer-events: none;
+}
+
+@keyframes floralDisappear {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
+}
+
+/* =====================================
+   BOTTOM CENTER INVITATION TEXT
+===================================== */
+
+.envelope-instruction {
+  position: absolute;
+  left: 50%;
+  bottom: 8%;
+  transform: translateX(-50%);
+  width: 90%;
+  text-align: center;
+  z-index: 9;
+  pointer-events: none;
+
+  opacity: 1;
+  transition: opacity 0.6s ease;
+}
+
+/* Fade text when seal is clicked */
+
+.envelope-opening .envelope-instruction {
+  opacity: 0;
+}
+
+.invitation-title {
+  font-family: Georgia, serif;
+  font-size: clamp(17px, 2.2vw, 27px);
+  letter-spacing: 4px;
+  color: #8999AE;
+  margin-bottom: 12px;
+}
+
+.open-instruction {
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-size: 14px;
+  letter-spacing: 2px;
+  color: #B69A65;
+}
+
+@media (max-width: 600px) {
+  .envelope-instruction {
+    bottom: 7%;
+  }
+
+  .invitation-title {
+    font-size: 16px;
+    letter-spacing: 3px;
+  }
+}
+
+/* Wedding Invitation Heading */
+
+.invitation-title {
+  font-family: Georgia, "Times New Roman", serif;
+
+  font-size: clamp(17px, 2.2vw, 27px);
+  font-weight: 500;
+
+  letter-spacing: clamp(3px, 0.6vw, 6px);
+
+  color: #8999AE;
+
+  margin: 0 0 13px;
+}
+
+/* Click to Open */
+
+.open-instruction {
+  font-family: Georgia, serif;
+
+  font-size: clamp(12px, 1.2vw, 15px);
+  font-style: italic;
+
+  letter-spacing: 2px;
+  color: #B69A65;
+
+  margin: 0;
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 600px) {
+  .envelope-instruction {
+    bottom: 7%;
+    width: 94%;
+  }
+
+  .invitation-title {
+    font-size: clamp(15px, 4vw, 20px);
+    letter-spacing: 3px;
+    margin-bottom: 10px;
+  }
+
+  .open-instruction {
+    font-size: 13px;
+    letter-spacing: 1.5px;
+  }
+}
+
+
+/* ==========================================
+   OPENED INVITATION - SCROLLING WEBSITE
+   Existing envelope styling remains untouched
+========================================== */
+
+body {
+  overflow-x: hidden;
+}
+
+/* Allow scrolling only after envelope opens */
+
+body:has(.invitation-opened) {
+  overflow-y: auto;
+}
+
+.invitation-container.invitation-opened {
+  position: relative;
+  width: 100%;
+  height: auto;
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow: visible;
+  isolation: isolate;
+}
+
+/* ==========================================
+   SECTION 1 - WELCOME PAGE
+========================================== */
+
+.invitation-opened .welcome-page {
+  position: relative;
+  inset: auto;
+  z-index: 1;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100svh;
+
+  padding: 65px 24px 110px;
+
+  opacity: 1;
+  visibility: visible;
+
+  background-image: url("./assets/desktop-bg.png");
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+.invitation-opened .welcome-page::before {
+  content: "";
+  position: absolute;
+  inset: 18px;
+  border: 1px solid rgba(215, 185, 121, 0.8);
+  pointer-events: none;
+}
+
+.invitation-opened .welcome-content {
+  position: relative;
+  z-index: 2;
+  width: min(100%, 760px);
+  text-align: center;
+  padding: 30px 20px;
+  color: #34445b;
+}
+
+.invitation-opened .bismillah {
+  font-family: "Amiri", serif;
+  font-size: clamp(34px, 5vw, 58px);
+  line-height: 1.8;
+  color: #34445b;
+  margin-bottom: 8px;
+}
+
+.welcome-translation {
+  font-family: Georgia, serif;
+  font-size: clamp(14px, 2vw, 18px);
+  font-style: italic;
+  line-height: 1.6;
+  color: #716b60;
+  margin: 0 auto;
+}
+
+.invitation-opened .gold-line {
+  width: 95px;
+  height: 1px;
+  background: #D7B979;
+  margin: 28px auto;
+}
+
+.invitation-opened .invitation-label {
+  font-family: Georgia, serif;
+  font-size: clamp(25px, 4vw, 42px);
+  letter-spacing: 0.13em;
+  line-height: 1.4;
+  color: #52647d;
+  margin: 15px 0;
+}
+
+.invitation-opened .welcome-content h1 {
+  font-family: Georgia, serif;
+  font-size: clamp(13px, 2vw, 19px);
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  line-height: 1.8;
+  color: #9a8257;
+  margin: 0 0 25px;
+}
+
+.welcome-message {
+  max-width: 650px;
+  margin: auto;
+  color: #555d69;
+  font-family: Georgia, serif;
+  font-size: clamp(17px, 2.2vw, 22px);
+  line-height: 1.7;
+}
+
+/* ==========================================
+   COMMON SECTION STYLING
+========================================== */
+
+.additional-sections {
+  width: 100%;
+  position: relative;
+}
+
+.content-section {
+  position: relative;
+  isolation: isolate;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100svh;
+
+  padding: 85px 25px 115px;
+  overflow: hidden;
+
+  background:
+    radial-gradient(
+      ellipse at center,
+      rgba(255, 255, 255, 0.88),
+      rgba(248, 243, 233, 0.98) 75%
+    ),
+    #F8F3E9;
+}
+
+.content-section::before {
+  content: "";
+  position: absolute;
+  inset: 17px;
+  border: 1px solid rgba(215, 185, 121, 0.65);
+  pointer-events: none;
+  z-index: -1;
+}
+
+.section-inner,
+.closing-inner {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 900px);
+  margin: auto;
+  text-align: center;
+}
+
+.section-eyebrow {
+  margin: 0 0 16px;
+  color: #9a8257;
+  font-family: Arial, sans-serif;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+}
+
+.section-heading {
+  margin: 0 0 35px;
+  color: #8999AE;
+  font-family: Georgia, serif;
+  font-size: clamp(42px, 7vw, 68px);
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+.section-description {
+  max-width: 520px;
+  margin: -10px auto 30px;
+  color: #6d7480;
+  font-family: Georgia, serif;
+  font-size: clamp(17px, 2.2vw, 21px);
+  line-height: 1.6;
+}
+
+/* ==========================================
+   SCROLL BUTTON
+========================================== */
+
+.scroll-button {
+  position: absolute;
+  bottom: 28px;
+  left: 50%;
+  z-index: 4;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+
+  padding: 10px 15px;
+  border: none;
+  background: transparent;
+
+  color: #9a8257;
+  cursor: pointer;
+
+  transform: translateX(-50%);
+}
+
+.scroll-button span {
+  white-space: nowrap;
+  font-family: Arial, sans-serif;
+  font-size: 9px;
+  letter-spacing: 0.17em;
+}
+
+.scroll-button i {
+  display: grid;
+  place-items: center;
+
+  width: 34px;
+  height: 34px;
+
+  border: 1px solid #D7B979;
+  border-radius: 50%;
+
+  color: #9a8257;
+  font-size: 20px;
+  font-style: normal;
+
+  transition: transform 0.25s ease;
+}
+
+.scroll-button:hover i {
+  transform: translateY(4px);
+}
+
+/* ==========================================
+   SECTION 2 - THE COUPLE
+========================================== */
+
+.couple-section {
+  background:
+    linear-gradient(
+      135deg,
+      rgba(137, 153, 174, 0.13),
+      transparent 55%
+    ),
+    #F8F3E9;
+}
+
+.couple-grid {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+
+  gap: clamp(20px, 5vw, 65px);
+
+  width: min(100%, 780px);
+  margin: auto;
+}
+
+.person-block {
+  padding: 25px 12px;
+  text-align: center;
+}
+
+.person-label {
+  display: block;
+  color: #9a8257;
+  font-family: Arial, sans-serif;
+  font-size: 10px;
+  letter-spacing: 0.24em;
+}
+
+.person-block h3 {
+  margin: 15px 0 5px;
+  color: #52647d;
+  font-family: Georgia, serif;
+  font-size: clamp(28px, 4vw, 44px);
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+.person-degree {
+  color: #9a8257;
+  font-family: Arial, sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  margin-top: 8px;
+}
+
+.small-gold-line {
+  width: 60px;
+  height: 1px;
+  background: #D7B979;
+  margin: 22px auto 17px;
+}
+
+.person-block p:not(.person-degree) {
+  color: #6b6c6b;
+  font-family: Georgia, serif;
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+.couple-ampersand {
+  color: #D7B979;
+  font-family: Georgia, serif;
+  font-size: 48px;
+  font-style: italic;
+}
+
+/* ==========================================
+   SECTION 3 - THE NIKAH
+========================================== */
+
+.nikah-section {
+  background:
+    linear-gradient(
+      135deg,
+      rgba(137, 153, 174, 0.12),
+      transparent 60%
+    ),
+    #F5EFE3;
+}
+
+.scratch-wrap {
+  position: relative;
+  width: min(100%, 480px);
+  height: 185px;
+  margin: 0 auto 27px;
+
+  overflow: hidden;
+  border: 1px solid #D7B979;
+
+  background: #fffaf0;
+  box-shadow: 0 12px 35px rgba(67, 66, 59, 0.1);
+
+  touch-action: none;
+}
+
+.scratch-under {
+  position: absolute;
+  inset: 0;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  padding: 15px;
+
+  background: radial-gradient(
+    circle,
+    #fffdf6,
+    #f3e8d3
+  );
+}
+
+.revealed-label,
+.revealed-day {
+  color: #8d7954;
+  font-family: Arial, sans-serif;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+}
+
+.scratch-under strong {
+  color: #52647d;
+  font-family: Georgia, serif;
+  font-size: clamp(24px, 5vw, 39px);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-align: center;
+}
+
+.scratch-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.scratch-wrap.is-revealed .scratch-canvas {
+  display: none;
+}
+
+/* Celebration */
+
+.confetti {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.confetti b {
+  position: absolute;
+  left: calc(var(--i) * 3.7%);
+  top: -12px;
+
+  width: 6px;
+  height: 10px;
+
+  background: #D7B979;
+  opacity: 0.9;
+
+  transform: rotate(calc(var(--i) * 29deg));
+
+  animation: nikah-confetti 2.2s ease-out forwards;
+  animation-delay: calc(var(--i) * 18ms);
+}
+
+.confetti b:nth-child(3n) {
+  background: #8999AE;
+}
+
+.confetti b:nth-child(4n) {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+}
+
+@keyframes nikah-confetti {
+  to {
+    transform: translateY(220px) rotate(540deg);
+    opacity: 0;
+  }
+}
+
+/* ==========================================
+   GOOGLE BUTTONS
+========================================== */
+
+.gold-outline-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+
+  min-height: 47px;
+  padding: 13px 23px;
+
+  border: 1px solid #D7B979;
+  background: rgba(255, 255, 255, 0.25);
+
+  color: #68788d;
+  text-decoration: none;
+
+  font-family: Arial, sans-serif;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.13em;
+
+  transition:
+    background 0.25s ease,
+    color 0.25s ease;
+}
+
+.gold-outline-button:hover {
+  background: #8999AE;
+  color: white;
+}
+
+.gold-outline-button span {
+  color: #D7B979;
+  font-size: 15px;
+}
+
+/* ==========================================
+   SECTION 4 - VENUE
+========================================== */
+
+.venue-section {
+  background:
+    radial-gradient(
+      ellipse at center,
+      rgba(255, 255, 255, 0.9),
+      rgba(248, 243, 233, 0.98) 70%
+    ),
+    #F8F3E9;
+}
+
+.venue-symbol {
+  display: block;
+  margin: -5px 0 15px;
+  color: #D7B979;
+  font-size: 32px;
+}
+
+.venue-name {
+  max-width: 760px;
+  margin: 0 auto 22px;
+
+  color: #52647d;
+  font-family: Georgia, serif;
+  font-size: clamp(31px, 5.5vw, 55px);
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+.venue-address {
+  max-width: 650px;
+  margin: 0 auto 30px;
+
+  color: #6d6c68;
+  font-family: Georgia, serif;
+  font-size: clamp(17px, 2.3vw, 21px);
+  line-height: 1.7;
+}
+
+/* ==========================================
+   SECTION 5 - FINAL CLOSING PAGE
+========================================== */
+
+.closing-section {
+  background:
+    radial-gradient(
+      ellipse at center,
+      rgba(255, 255, 255, 0.94),
+      rgba(248, 243, 233, 0.99) 72%
+    ),
+    #F8F3E9;
+}
+
+.closing-inner {
+  width: min(100%, 780px);
+  padding: 30px 18px;
+}
+
+.closing-inner .section-eyebrow {
+  letter-spacing: 0.3em;
+}
+
+.closing-star {
+  display: block;
+  margin: 18px 0 10px;
+  color: #D7B979;
+  font-size: 25px;
+}
+
+.closing-inner h2 {
+  margin: 0 auto 24px;
+
+  color: #52647d;
+  font-family: Georgia, serif;
+  font-size: clamp(42px, 8vw, 80px);
+  font-weight: 400;
+  line-height: 1.05;
+}
+
+.closing-message {
+  max-width: 650px;
+  margin: auto;
+
+  color: #666762;
+  font-family: Georgia, serif;
+  font-size: clamp(18px, 2.6vw, 24px);
+  line-height: 1.7;
+}
+
+.closing-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+
+  margin: 36px 0 22px;
+  color: #D7B979;
+}
+
+.closing-divider i {
+  display: block;
+  width: min(30vw, 170px);
+  height: 1px;
+  background: #D7B979;
+}
+
+.closing-divider span {
+  font-size: 24px;
+}
+
+.closing-inner h3 {
+  margin: 0;
+
+  color: #52647d;
+  font-family: Georgia, serif;
+  font-size: clamp(42px, 8vw, 72px);
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+.closing-inner h3 span {
+  color: #D7B979;
+}
+
+.closing-date {
+  margin: 25px 0 8px;
+
+  color: #8e7954;
+  font-family: Arial, sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.closing-duas {
+  margin: 0;
+  color: #7b7b74;
+  font-family: Georgia, serif;
+  font-size: 18px;
+  font-style: italic;
+}
+
+/* ==========================================
+   TABLET RESPONSIVENESS
+========================================== */
+
+@media (min-width: 601px) and (max-width: 1024px) {
+  .invitation-opened .welcome-page {
+    background-image: url("./assets/tab-bg.png");
+    background-attachment: scroll;
+    background-position: center;
+  }
+
+  .couple-grid {
+    gap: 22px;
+  }
+
+  .person-block h3 {
+    font-size: clamp(28px, 4vw, 38px);
+  }
+}
+
+/* ==========================================
+   MOBILE RESPONSIVENESS
+========================================== */
+
+@media (max-width: 600px) {
+  .invitation-opened .welcome-page {
+    background-image: url("./assets/mobile-bg.png");
+    background-attachment: scroll;
+    background-position: center;
+    padding: 55px 22px 105px;
+  }
+
+  .invitation-opened .welcome-page::before {
+    inset: 12px;
+  }
+
+  .invitation-opened .welcome-content {
+    padding: 20px 8px;
+  }
+
+  .invitation-opened .bismillah {
+    font-size: clamp(30px, 8vw, 43px);
+  }
+
+  .invitation-opened .invitation-label {
+    font-size: clamp(24px, 7vw, 34px);
+    letter-spacing: 0.08em;
+  }
+
+  .invitation-opened .welcome-content h1 {
+    font-size: 12px;
+    letter-spacing: 0.1em;
+  }
+
+  .welcome-message {
+    font-size: 17px;
+    line-height: 1.65;
+  }
+
+  .content-section {
+    min-height: 100svh;
+    padding: 75px 22px 105px;
+  }
+
+  .content-section::before {
+    inset: 10px;
+  }
+
+  .section-heading {
+    margin-bottom: 25px;
+  }
+
+  .couple-grid {
+    grid-template-columns: 1fr;
+    gap: 3px;
+  }
+
+  .person-block {
+    padding: 12px 0;
+  }
+
+  .person-block h3 {
+    font-size: clamp(31px, 8vw, 39px);
+  }
+
+  .person-block p:not(.person-degree) {
+    font-size: 17px;
+  }
+
+  .couple-ampersand {
+    font-size: 32px;
+    line-height: 1;
+  }
+
+  .scratch-wrap {
+    height: 165px;
+  }
+
+  .scratch-under strong {
+    font-size: clamp(23px, 7vw, 31px);
+  }
+
+  .venue-name {
+    font-size: clamp(30px, 8vw, 40px);
+  }
+
+  .venue-address {
+    font-size: 17px;
+    line-height: 1.6;
+  }
+
+  .closing-inner {
+    padding: 15px 5px;
+  }
+
+  .closing-message {
+    font-size: 18px;
+    line-height: 1.6;
+  }
+
+  .closing-divider {
+    margin: 27px 0 18px;
+  }
+
+  .closing-date {
+    font-size: 10px;
+  }
+}
+
+/* ==========================================
+   SHORT SCREENS
+========================================== */
+
+@media (max-height: 650px) and (min-width: 601px) {
+  .content-section,
+  .invitation-opened .welcome-page {
+    min-height: 700px;
+  }
+}
+
+/* ==========================================
+   REDUCED MOTION
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-button i,
+  .gold-outline-button {
+    transition: none;
+  }
+
+  .confetti b {
+    animation-duration: 0.01ms;
+  }
+}
+
+/* ==========================================
+   FIXED BACKGROUND FOR ENTIRE INVITATION
+========================================== */
+
+.invitation-container.invitation-opened {
+  position: relative;
+  isolation: isolate;
+  background: transparent;
+}
+
+/* One fixed background behind every section */
+
+.invitation-container.invitation-opened::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+
+  background-image: url("./assets/desktop-bg.png");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+/* Remove individual section backgrounds */
+
+.invitation-opened .welcome-page,
+.invitation-opened .content-section {
+  background: transparent !important;
+  background-image: none !important;
+}
+
+/* Keep the content sections transparent */
+
+.invitation-opened .content-section::before {
+  background: transparent;
+}
+
+/* TABLET BACKGROUND */
+
+@media (min-width: 601px) and (max-width: 1024px) {
+  .invitation-container.invitation-opened::before {
+    background-image: url("./assets/tab-bg.png");
+  }
+}
+
+/* MOBILE BACKGROUND */
+
+@media (max-width: 600px) {
+  .invitation-container.invitation-opened::before {
+    background-image: url("./assets/mobile-bg.png");
+  }
+}
+/* Move scroll buttons slightly upward on every page */
+
+.scroll-button {
+  bottom: 55px;
+}
+
+@media (max-width: 600px) {
+  .scroll-button {
+    bottom: 65px;
+  }
+}
+
+/* ==========================================
+   COUPLE SECTION - TOP HEADING SPACING FIX
+========================================== */
+
+.couple-section .section-inner {
+  padding-top: clamp(75px, 10vh, 115px);
+  padding-bottom: 25px;
+  width: min(100%, 900px);
+}
+
+/* Tablet */
+@media (min-width: 601px) and (max-width: 1024px) {
+  .couple-section .section-inner {
+    padding-top: clamp(85px, 11vh, 120px);
+  }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .couple-section .section-inner {
+    padding-top: clamp(95px, 13vh, 125px);
+    padding-bottom: 30px;
+  }
+
+  .couple-section .section-eyebrow {
+    margin-bottom: 18px;
+  }
+}
+
+/* ==========================================
+   FULL BACKGROUND - NO CROPPING
+========================================== */
+
+.invitation-container.invitation-opened::before {
+  background-size: 100% 100% !important;
+  background-position: center center !important;
+  background-repeat: no-repeat !important;
+}
+
+/* Desktop */
+@media (min-width: 1025px) {
+  .invitation-container.invitation-opened::before {
+    background-image: url("./assets/desktop-bg.png");
+  }
+}
+
+/* Tablet */
+@media (min-width: 601px) and (max-width: 1024px) {
+  .invitation-container.invitation-opened::before {
+    background-image: url("./assets/tab-bg.png");
+  }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .invitation-container.invitation-opened::before {
+    background-image: url("./assets/mobile-bg.png");
+  }
+}
+/* ==========================================
+   LANGUAGE SWITCHER - INVITATION PAGES
+   Existing design preserved
+========================================== */
+
+.language-switcher {
+  position: fixed;
+  top: max(22px, env(safe-area-inset-top));
+  right: max(28px, env(safe-area-inset-right));
+  z-index: 30;
+
+  display: flex;
+  align-items: center;
+  gap: 5px;
+
+  padding: 5px;
+  border: 1px solid rgba(215, 185, 121, 0.8);
+  border-radius: 999px;
+
+  background: rgba(248, 243, 233, 0.92);
+  box-shadow: 0 4px 16px rgba(16, 29, 66, 0.10);
+
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.language-switcher button {
+  min-width: 43px;
+  min-height: 34px;
+  padding: 6px 10px;
+
+  border: 0;
+  border-radius: 999px;
+
+  background: transparent;
+  color: #52647d;
+
+  font: 500 11px/1 Arial, sans-serif;
+  cursor: pointer;
+
+  transition: background .2s ease, color .2s ease;
+}
+
+.language-switcher button.active {
+  background: #8999AE;
+  color: #fff;
+}
+
+.language-switcher button:focus-visible {
+  outline: 2px solid #D7B979;
+  outline-offset: 2px;
+}
+
+/* Urdu language styling */
+
+.language-urdu {
+  font-family: "Noto Nastaliq Urdu", "Noto Naskh Arabic", serif;
+}
+
+.language-urdu .section-eyebrow,
+.language-urdu .section-heading,
+.language-urdu .section-description,
+.language-urdu .person-block,
+.language-urdu .venue-name,
+.language-urdu .venue-address,
+.language-urdu .closing-inner,
+.language-urdu .gold-outline-button,
+.language-urdu .scroll-button {
+  letter-spacing: normal;
+}
+
+.language-urdu .section-eyebrow {
+  line-height: 1.9;
+}
+
+.language-urdu .scroll-button span {
+  font-size: 12px;
+}
+
+/* Mobile responsive */
+
+@media (max-width: 600px) {
+  .language-switcher {
+    top: max(15px, env(safe-area-inset-top));
+    right: max(15px, env(safe-area-inset-right));
+
+    gap: 2px;
+    padding: 4px;
+  }
+
+  .language-switcher button {
+    min-width: 39px;
+    min-height: 32px;
+    padding: 5px 8px;
+    font-size: 10px;
+  }
+} 
