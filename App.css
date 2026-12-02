@@ -2229,3 +2229,74 @@ body,
     margin: 25px 0 18px;
   }
 }
+
+/* ==========================================
+   COUPLE SECTION - FONT SIZE REFINEMENT
+========================================== */
+
+/* Desktop */
+@media (min-width: 1025px) {
+  .invitation-opened .couple-section .section-heading {
+    font-size: clamp(40px, 4vw, 56px);
+  }
+
+  .invitation-opened .couple-section .person-block h3 {
+    font-size: clamp(26px, 3vw, 38px);
+  }
+
+  .invitation-opened .couple-section .person-block p:not(.person-degree) {
+    font-size: 17px;
+    line-height: 1.5;
+  }
+
+  .invitation-opened .couple-section .person-label {
+    font-size: 9px;
+  }
+
+  .invitation-opened .couple-section .person-degree {
+    font-size: 10px;
+  }
+}
+
+/* Tablet */
+@media (min-width: 601px) and (max-width: 1024px) {
+  .invitation-opened .couple-section .section-heading {
+    font-size: 44px;
+  }
+
+  .invitation-opened .couple-section .person-block h3 {
+    font-size: 30px;
+  }
+
+  .invitation-opened .couple-section .person-block p:not(.person-degree) {
+    font-size: 16px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .invitation-opened .couple-section .section-heading {
+    font-size: clamp(34px, 8vw, 44px);
+  }
+
+  .invitation-opened .couple-section .person-block h3 {
+    font-size: clamp(25px, 7vw, 32px);
+  }
+
+  .invitation-opened .couple-section .person-block p:not(.person-degree) {
+    font-size: 15px;
+    line-height: 1.5;
+  }
+
+  .invitation-opened .couple-section .person-label {
+    font-size: 9px;
+  }
+
+  .invitation-opened .couple-section .person-degree {
+    font-size: 10px;
+  }
+
+  .invitation-opened .couple-section .couple-ampersand {
+    font-size: 27px;
+  }
+}
