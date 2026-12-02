@@ -2300,3 +2300,47 @@ body,
     font-size: 27px;
   }
 }
+
+/* MOBILE COUPLE SECTION - FINAL SIZE REFINEMENT */
+
+@media (max-width: 600px) {
+
+  .invitation-opened .couple-section .section-heading {
+    font-size: 36px;
+    margin-bottom: 12px;
+  }
+
+  .invitation-opened .couple-section .person-label {
+    font-size: 8px;
+  }
+
+  .invitation-opened .couple-section .person-block h3 {
+    font-size: clamp(23px, 6vw, 28px);
+    line-height: 1.2;
+    margin: 8px 0 4px;
+  }
+
+  .invitation-opened .couple-section .person-degree {
+    font-size: 9px;
+    margin: 4px 0;
+  }
+
+  .invitation-opened .couple-section .person-block p:not(.person-degree) {
+    font-size: 14px;
+    line-height: 1.4;
+    margin: 5px 0;
+  }
+
+  .invitation-opened .couple-section .small-gold-line {
+    margin: 12px auto;
+  }
+
+  .invitation-opened .couple-section .person-block {
+    padding: 8px 5px;
+  }
+
+  .invitation-opened .couple-section .couple-ampersand {
+    font-size: 24px;
+    margin: 5px 0;
+  }
+}
