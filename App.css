@@ -1983,3 +1983,249 @@ body:has(.invitation-opened) {
     font-size: 10px;
   }
 } 
+
+/* ==========================================
+   RESPONSIVE FIX - ALL SCREEN SIZES
+   Preserve existing invitation design
+========================================== */
+
+/* Prevent horizontal overflow */
+html,
+body,
+#root {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+.invitation-container.invitation-opened {
+  width: 100%;
+  max-width: 100%;
+}
+
+/* Let content sections grow when content needs more space */
+.invitation-opened .content-section {
+  height: auto;
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow: visible;
+  box-sizing: border-box;
+}
+
+/* ==========================================
+   COUPLE SECTION - DESKTOP & LAPTOP
+========================================== */
+
+.invitation-opened .couple-section {
+  height: auto;
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow: visible;
+  padding: clamp(85px, 10vh, 120px) 30px 125px;
+}
+
+.invitation-opened .couple-section .section-inner {
+  width: min(100%, 1000px);
+  padding: 0;
+  margin: auto;
+}
+
+.invitation-opened .couple-grid {
+  width: 100%;
+  max-width: 850px;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: clamp(20px, 4vw, 60px);
+}
+
+.invitation-opened .person-block {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.invitation-opened .person-block h3 {
+  font-size: clamp(27px, 3.5vw, 44px);
+  line-height: 1.2;
+  overflow-wrap: break-word;
+}
+
+.invitation-opened .person-block p:not(.person-degree) {
+  font-size: clamp(16px, 1.5vw, 19px);
+  line-height: 1.6;
+}
+
+/* ==========================================
+   TABLET
+========================================== */
+
+@media (min-width: 601px) and (max-width: 1024px) {
+  .invitation-opened .couple-section {
+    padding: 100px 35px 125px;
+  }
+
+  .invitation-opened .couple-grid {
+    gap: 20px;
+  }
+
+  .invitation-opened .person-block h3 {
+    font-size: clamp(27px, 4vw, 36px);
+  }
+
+  .invitation-opened .person-block p:not(.person-degree) {
+    font-size: 17px;
+  }
+
+  .invitation-opened .section-heading {
+    font-size: clamp(42px, 6vw, 60px);
+  }
+}
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media (max-width: 600px) {
+  .invitation-opened .content-section {
+    min-height: 100svh;
+    height: auto;
+    overflow: visible;
+    padding: 85px 20px 115px;
+  }
+
+  .invitation-opened .couple-section {
+    min-height: 100svh;
+    height: auto;
+    padding: 100px 22px 125px;
+    overflow: visible;
+  }
+
+  .invitation-opened .couple-section .section-inner {
+    padding: 0;
+    width: 100%;
+  }
+
+  .invitation-opened .couple-section .section-heading {
+    font-size: clamp(40px, 10vw, 54px);
+    margin-bottom: 20px;
+  }
+
+  .invitation-opened .couple-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 5px;
+    width: 100%;
+  }
+
+  .invitation-opened .person-block {
+    padding: 10px 5px;
+  }
+
+  .invitation-opened .person-block h3 {
+    font-size: clamp(29px, 8vw, 37px);
+    line-height: 1.2;
+    margin: 12px 0 5px;
+  }
+
+  .invitation-opened .person-block p:not(.person-degree) {
+    font-size: 17px;
+    line-height: 1.55;
+  }
+
+  .invitation-opened .couple-ampersand {
+    font-size: 30px;
+    line-height: 1.2;
+  }
+
+  .invitation-opened .couple-section .scroll-button {
+    bottom: 12px;
+  }
+
+  .language-switcher {
+    max-width: calc(100vw - 30px);
+  }
+
+  .invitation-opened .venue-name {
+    overflow-wrap: anywhere;
+  }
+
+  .invitation-opened .venue-address {
+    overflow-wrap: break-word;
+  }
+
+  .invitation-opened .closing-inner h3 {
+    font-size: clamp(34px, 9vw, 48px);
+  }
+}
+
+/* ==========================================
+   EXTRA SMALL MOBILE
+========================================== */
+
+@media (max-width: 380px) {
+  .invitation-opened .couple-section {
+    padding-left: 15px;
+    padding-right: 15px;
+  }
+
+  .invitation-opened .person-block h3 {
+    font-size: 29px;
+  }
+
+  .invitation-opened .section-heading {
+    font-size: 39px;
+  }
+
+  .language-switcher button {
+    min-width: 35px;
+    padding: 5px 7px;
+  }
+}
+
+/* ==========================================
+   SHORT LAPTOP / DESKTOP SCREENS
+========================================== */
+
+@media (min-width: 1025px) and (max-height: 800px) {
+  .invitation-opened .couple-section {
+    padding-top: 75px;
+    padding-bottom: 115px;
+  }
+
+  .invitation-opened .couple-section .section-heading {
+    margin-bottom: 20px;
+  }
+
+  .invitation-opened .person-block {
+    padding-top: 15px;
+    padding-bottom: 15px;
+  }
+}
+/* DESKTOP - CLOSING SECTION SPACING FIX */
+
+@media (min-width: 1025px) {
+  .invitation-opened .closing-section {
+    padding-top: 110px;
+    padding-bottom: 145px;
+  }
+
+  .invitation-opened .closing-inner {
+    max-width: 720px;
+    padding: 20px 18px;
+  }
+
+  .invitation-opened .closing-inner .section-eyebrow {
+    margin-bottom: 28px;
+  }
+
+  .invitation-opened .closing-inner h2 {
+    font-size: clamp(48px, 5vw, 68px);
+    line-height: 1.12;
+  }
+
+  .invitation-opened .closing-inner h3 {
+    font-size: clamp(46px, 5vw, 64px);
+  }
+
+  .invitation-opened .closing-divider {
+    margin: 25px 0 18px;
+  }
+}
